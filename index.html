@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fantasy Character Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@400;700&family=Uncial+Antiqua&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              fantasy: ['Cinzel', 'serif'],
+              magic: ['Cinzel Decorative', 'cursive'],
+              ancient: ['Uncial Antiqua', 'cursive'],
+              body: ['Lato', 'sans-serif'],
+            },
+            colors: {
+              mythic: {
+                950: '#0f0518',
+                900: '#1a0b2e',
+                800: '#2d1b4e',
+                700: '#432c7a',
+                600: '#5b3a9b',
+                500: '#764ba2',
+                400: '#8b5cf6',
+                300: '#9d7fe6',
+                100: '#e0d4fc',
+              },
+              gold: {
+                900: '#451a03',
+                800: '#78350f',
+                700: '#92400e',
+                600: '#d97706',
+                500: '#f59e0b',
+                400: '#fbbf24',
+                300: '#fcd34d',
+                100: '#fef3c7',
+              },
+              parchment: {
+                900: '#1c1917',
+                800: '#292524',
+                700: '#44403c',
+              }
+            },
+            animation: {
+              'pulse-glow': 'pulse-glow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+              'pulse-glow': {
+                '0%, 100%': { boxShadow: '0 0 15px -3px rgba(217, 119, 6, 0.2), 0 0 5px -2px rgba(168, 85, 247, 0.2)' },
+                '50%': { boxShadow: '0 0 30px 5px rgba(217, 119, 6, 0.4), 0 0 15px 5px rgba(168, 85, 247, 0.3)' },
+              },
+              'float': {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-5px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .bg-workbench {
+        background-color: #0c0a09;
+        background-image: 
+          radial-gradient(circle at 50% 0%, #2e1065 0%, transparent 45%),
+          radial-gradient(circle at 85% 90%, #451a03 0%, transparent 35%),
+          repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 12px),
+          repeating-linear-gradient(-45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 12px);
+      }
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1c1917; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #78350f; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #92400e; 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
